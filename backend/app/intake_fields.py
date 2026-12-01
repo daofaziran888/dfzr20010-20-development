@@ -653,6 +653,114 @@ class LegacyInput(Intake):
     )
 
 
+class RosterCorrectionInput(Intake):
+    '技术台在名册更正中补报争议场次的队伍归属更正，由负责人执行核实更正。'
+    field_1: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='参赛号码',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='原队伍',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='更正后队伍',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
+class ParticipationCertificateInput(Intake):
+    '仲裁员在参赛证明单中核定争议场次实际符合资格的号码与代表队，由负责人出具证明。'
+    field_1: str = Field(
+        alias='证书类型',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='获得者',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='参赛号码',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_5: str = Field(
+        alias='代表队',
+        min_length=1,
+    )
+    field_6: str | None = Field(
+        alias='证明结论',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+
+
+class TestimonyInput(Intake):
+    '仲裁秘书在参赛人证词中补录争议场次证词并关联原申诉，由负责人提交证词。'
+    field_1: str = Field(
+        alias='参赛人',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='参赛号码',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='证词内容',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='所属队伍',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='关联申诉',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
 PAYLOADS = {
     'sport_event': SportEventInput,
     'venue_plan': VenuePlanInput,
@@ -670,6 +778,9 @@ PAYLOADS = {
     'media_broadcast': MediaBroadcastInput,
     'contingency': ContingencyInput,
     'certificate': CertificateInput,
+    'roster_correction': RosterCorrectionInput,
+    'participation_certificate': ParticipationCertificateInput,
+    'testimony': TestimonyInput,
     'summary': SummaryInput,
     'legacy': LegacyInput,
 }

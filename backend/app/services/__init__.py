@@ -18,6 +18,9 @@ from app.services.volunteer import VolunteerService
 from app.services.media_broadcast import MediaBroadcastService
 from app.services.contingency import ContingencyService
 from app.services.certificate import CertificateService
+from app.services.roster_correction import RosterCorrectionService
+from app.services.participation_certificate import ParticipationCertificateService
+from app.services.testimony import TestimonyService
 from app.services.summary import SummaryService
 from app.services.legacy import LegacyService
 
@@ -38,6 +41,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "media_broadcast": MediaBroadcastService(),
     "contingency": ContingencyService(),
     "certificate": CertificateService(),
+    "roster_correction": RosterCorrectionService(),
+    "participation_certificate": ParticipationCertificateService(),
+    "testimony": TestimonyService(),
     "summary": SummaryService(),
     "legacy": LegacyService(),
 }

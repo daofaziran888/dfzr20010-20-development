@@ -30,6 +30,8 @@ def fresh_store(tmp_path):
             "legacy", "match_slot", "media_broadcast", "protest", "ranking",
             "referee", "score_entry", "sport_event", "summary", "team_roster",
             "timeline", "venue_plan", "volunteer",
+            "arbitration", "roster_correction",
+            "participation_certificate", "testimony",
         ]
         for n in names:
             importlib.reload(importlib.import_module(f"app.services.{n}"))
